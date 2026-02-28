@@ -42,7 +42,7 @@ docker compose up --build
 Populate realistic demo customers, invoices, notifications, and chart data:
 
 ```bash
-cd openinvoice-v2
+cd openinvoice
 MONGODB_URI=mongodb://localhost:27017/openinvoice npm run demo:seed
 ```
 
