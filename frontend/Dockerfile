@@ -1,6 +1,10 @@
 FROM node:20-alpine AS base
 WORKDIR /app
 
+ARG VITE_API_BASE
+ENV VITE_API_BASE=$VITE_API_BASE
+
+
 COPY package.json tsconfig.json vite.config.ts index.html ./
 COPY public ./public
 COPY src ./src

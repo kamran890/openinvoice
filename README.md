@@ -26,11 +26,31 @@ OpenInvoice is an open-source invoicing workspace for creating professional invo
 - Company profile and invoice policies
 - PWA support (installable)
 
+
+## Dev
+
+Make sure MongoDB is running (locally or via Docker).
+
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip nodeenv
+nodeenv -n lts .nodevenv
+source .nodevenv/bin/activate
+cd openinvoice
+cp frontend/env.example frontend/.env
+cp backend/env.example backend/.env
+npm install
+npm run dev
+```
+
 ## Docker Run
 
 ```bash
 cd openinvoice
-docker compose up --build
+cat backend/env.example.compose frontend/env.example > .env.compose
+docker-compose --env-file .env.compose up --build
 ```
 
 - Frontend: `http://localhost:5173`
@@ -42,7 +62,7 @@ docker compose up --build
 Populate realistic demo customers, invoices, notifications, and chart data:
 
 ```bash
-cd openinvoice-v2
+cd openinvoice
 MONGODB_URI=mongodb://localhost:27017/openinvoice npm run demo:seed
 ```
 
